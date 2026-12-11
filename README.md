@@ -54,13 +54,16 @@ This writes:
 - `summary.json`: event counts and basic book statistics.
 - `parameters.json`: the parameters used by the simulation.
 
-Fit a multivariate Hawkes model with the decay rate held fixed:
+Generate an unconstrained marked Hawkes sequence for calibration and parameter-recovery experiments:
 
 ```bash
-hawkeslob fit runs/example/events.csv --decay 2.0 --output runs/example/fit.json
+hawkeslob simulate-process --horizon 2000 --seed 7 --output-dir runs/process
+hawkeslob fit runs/process/events.csv --decay 2.0 --output runs/process/fit.json
 ```
 
-The fitter estimates baseline rates and a stable nonnegative branching matrix. The common decay parameter is fixed because estimating all excitation and decay parameters jointly can be poorly conditioned on short event sequences.
+The fitter estimates baseline rates and a stable nonnegative branching matrix. The common decay parameter is fixed because estimating all excitation and decay parameters jointly can be poorly conditioned on short event sequences. The unconstrained process command is the appropriate input for the point-process likelihood.
+
+The separate `simulate` command generates a book-masked event stream. Fitting the unconstrained likelihood to that stream is only a diagnostic baseline because the book mask changes the observation intensities.
 
 The same commands are available through `python -m hawkeslob`.
 
