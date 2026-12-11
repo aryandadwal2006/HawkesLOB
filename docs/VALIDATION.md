@@ -44,8 +44,9 @@ The project uses synthetic data so that implementation checks can be made agains
 ## Reproducible experiment
 
 \`\`\`bash
-hawkeslob simulate --horizon 120 --seed 7 --output-dir runs/seed-7
-hawkeslob fit runs/seed-7/events.csv --decay 2.0 --output runs/seed-7/fit.json
+hawkeslob simulate-process --horizon 2000 --seed 7 --output-dir runs/process-7
+hawkeslob fit runs/process-7/events.csv --decay 2.0 --output runs/process-7/fit.json
+hawkeslob simulate --horizon 120 --seed 7 --output-dir runs/book-7
 python -m pytest
 \`\`\`
 
